@@ -5,9 +5,9 @@ Site static (HTML + CSS + JS), fără build. Animații: GSAP + ScrollTrigger, sm
 ## Pagini
 | Fișier | Ce este |
 |---|---|
-| `work.html` | Pagina profesională („My work”): hero cu sticlă lichidă, drum orizontal (Despre → Expertiză → Parcurs → Proiecte → Hobby), servicii, proces, contact |
+| `work.html` | `cristinarosu.com`, pagina profesională („My work”): hero cu sticlă lichidă, drum orizontal (Despre → Expertiză → Parcurs → Proiecte → Hobby), servicii, proces, contact |
 | `atelier.html` | Varianta „Atelier”: masă de desen cu obiecte mutabile, fiecare proiect e o planșă care trece din schiță în lucrare |
-| `index.html` | Prima pagină, site-ul foto (engleză): titlu → planșă orizontală → carusel cu cele mai recente 15 poze pe categorie |
+| `index.html` | `photography.cristinarosu.com`, site-ul foto (engleză): titlu → planșă orizontală → carusel cu cele mai recente 15 poze pe categorie |
 | `flora.html`, `fauna.html`, `landscapes.html`, `places.html`, `film.html` | Toate pozele din categorie. Generate, nu se editează de mână |
 
 ## Cum îl vezi local

@@ -111,7 +111,7 @@ def entry(page, pics=()):
     day = datetime.date.fromtimestamp(os.path.getmtime(f)).isoformat()
     return f'  <url>\n    <loc>{DOMAIN}/{page}</loc>\n    <lastmod>{day}</lastmod>\n' + ''.join(f'    <image:image><image:loc>{DOMAIN}/{img(p, 1600)}</image:loc></image:image>\n' for p in pics) + '  </url>\n'
 write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
-      + entry('') + entry('work') + ''.join(entry(c, [p for p in photos if p['cat'] == c]) for c in CATS) + '</urlset>\n')
+      + entry('') + ''.join(entry(c, [p for p in photos if p['cat'] == c]) for c in CATS) + '</urlset>\n')
 write('robots.txt', '# Search engines are welcome. AI training crawlers are not.\n' + ''.join(f'User-agent: {b}\n' for b in AI) + 'Disallow: /\n\nUser-agent: *\nDisallow: /tools/\nDisallow: /assets/foto/\n\n' + f'Sitemap: {DOMAIN}/sitemap.xml\n')
 print(f'Gata: {len(photos)} poze, {len(CATS)} pagini de categorie, domeniu {DOMAIN}')
 if 'example.com' in DOMAIN: print('ATENȚIE: schimbă DOMAIN din tools/build-seo.py înainte de publicare.')

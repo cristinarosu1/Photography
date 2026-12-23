@@ -14,7 +14,8 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const main = url.hostname === MAIN;
-    if (url.hostname === `www.${MAIN}` || (main && url.pathname !== '/')) {
+    // /work e adresa veche a paginii profesionale
+    if (url.hostname === `www.${MAIN}` || url.pathname !== '/') {
       return Response.redirect(`https://${MAIN}/`, 301);
     }
     const page = main ? new Request(new URL('/work', url), request) : request;
