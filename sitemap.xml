@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://photography.cristinarosu.com/foto.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://photography.cristinarosu.com/</loc>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
-    <loc>https://photography.cristinarosu.com/index.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://photography.cristinarosu.com/work</loc>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
-    <loc>https://photography.cristinarosu.com/flora.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://photography.cristinarosu.com/flora</loc>
+    <lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://photography.cristinarosu.com/assets/photos/1600/pink-magnolia-405.webp</image:loc></image:image>
     <image:image><image:loc>https://photography.cristinarosu.com/assets/photos/1600/heart-of-a-magnolia-404.webp</image:loc></image:image>
     <image:image><image:loc>https://photography.cristinarosu.com/assets/photos/1600/golden-moss-403.webp</image:loc></image:image>
@@ -98,8 +98,8 @@
     <image:image><image:loc>https://photography.cristinarosu.com/assets/photos/1600/red-blooms-by-the-fence-014.webp</image:loc></image:image>
   </url>
   <url>
-    <loc>https://photography.cristinarosu.com/fauna.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://photography.cristinarosu.com/fauna</loc>
+    <lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://photography.cristinarosu.com/assets/photos/1600/blue-eyes-418.webp</image:loc></image:image>
     <image:image><image:loc>https://photography.cristinarosu.com/assets/photos/1600/curiosity-409.webp</image:loc></image:image>
     <image:image><image:loc>https://photography.cristinarosu.com/assets/photos/1600/cat-at-the-window-407.webp</image:loc></image:image>
@@ -130,8 +130,8 @@
     <image:image><image:loc>https://photography.cristinarosu.com/assets/photos/1600/dragonfly-016.webp</image:loc></image:image>
   </url>
   <url>
-    <loc>https://photography.cristinarosu.com/landscapes.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://photography.cristinarosu.com/landscapes</loc>
+    <lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://photography.cristinarosu.com/assets/photos/1600/spring-fire-337.webp</image:loc></image:image>
     <image:image><image:loc>https://photography.cristinarosu.com/assets/photos/1600/blue-hour-334.webp</image:loc></image:image>
     <image:image><image:loc>https://photography.cristinarosu.com/assets/photos/1600/sunset-over-the-craters-332.webp</image:loc></image:image>
@@ -238,8 +238,8 @@
     <image:image><image:loc>https://photography.cristinarosu.com/assets/photos/1600/cliff-above-the-ocean-000.webp</image:loc></image:image>
   </url>
   <url>
-    <loc>https://photography.cristinarosu.com/places.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://photography.cristinarosu.com/places</loc>
+    <lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://photography.cristinarosu.com/assets/photos/1600/red-lada-423.webp</image:loc></image:image>
     <image:image><image:loc>https://photography.cristinarosu.com/assets/photos/1600/stone-lantern-in-blossom-387.webp</image:loc></image:image>
     <image:image><image:loc>https://photography.cristinarosu.com/assets/photos/1600/stone-lantern-in-blossom-385.webp</image:loc></image:image>
@@ -278,8 +278,8 @@
     <image:image><image:loc>https://photography.cristinarosu.com/assets/photos/1600/lighthouse-on-the-cliff-001.webp</image:loc></image:image>
   </url>
   <url>
-    <loc>https://photography.cristinarosu.com/film.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://photography.cristinarosu.com/film</loc>
+    <lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://photography.cristinarosu.com/assets/photos/1600/fir-trees-in-mist-253.webp</image:loc></image:image>
     <image:image><image:loc>https://photography.cristinarosu.com/assets/photos/1600/on-the-seafront-252.webp</image:loc></image:image>
     <image:image><image:loc>https://photography.cristinarosu.com/assets/photos/1600/under-the-trees-251.webp</image:loc></image:image>

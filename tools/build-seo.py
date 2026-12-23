@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generează paginile de categorie, sitemap.xml, robots.txt și etichetele SEO din foto.html.
+"""Generează paginile de categorie, sitemap.xml, robots.txt și etichetele SEO din index.html.
 Rulează din nou după ce schimbi domeniul sau assets/js/photos.js:  python3 tools/build-seo.py"""
 import datetime, html, json, os, re
 
@@ -30,7 +30,7 @@ img = lambda p, size: f"assets/photos/{size}/{p['id']}.webp"
 
 src = read('assets/js/photos.js')
 photos = json.loads(src[src.index('window.PHOTOS = [') + 16:src.rindex(']') + 1])
-person = {'@type': 'Person', '@id': DOMAIN + '/#cristina', 'name': NAME, 'url': DOMAIN + '/foto.html', 'sameAs': [INSTAGRAM, 'https://www.linkedin.com/in/cristinarosu1']}
+person = {'@type': 'Person', '@id': DOMAIN + '/#cristina', 'name': NAME, 'url': DOMAIN + '/', 'sameAs': [INSTAGRAM, 'https://www.linkedin.com/in/cristinarosu1']}
 
 
 def meta(title, desc, page, share):
@@ -52,13 +52,13 @@ def meta(title, desc, page, share):
 '''
 
 
-# ---------- foto.html ----------
-home = read('foto.html')
-block = meta(HOME_TITLE, HOME_DESC, 'foto.html', 'home') + '  ' + ld({'@context': 'https://schema.org', '@graph': [
-    {'@type': 'WebSite', '@id': DOMAIN + '/#site', 'name': f'{NAME} Photography', 'url': DOMAIN + '/foto.html', 'inLanguage': 'en', 'publisher': {'@id': person['@id']}}, person]}) + '\n'
+# ---------- index.html (prima pagină foto) ----------
+home = read('index.html')
+block = meta(HOME_TITLE, HOME_DESC, '', 'home') + '  ' + ld({'@context': 'https://schema.org', '@graph': [
+    {'@type': 'WebSite', '@id': DOMAIN + '/#site', 'name': f'{NAME} Photography', 'url': DOMAIN + '/', 'inLanguage': 'en', 'publisher': {'@id': person['@id']}}, person]}) + '\n'
 home = re.sub(r'(<!-- seo:start -->\n).*?(  <!-- seo:end -->)', lambda m: m.group(1) + block + m.group(2), home, flags=re.S)
-write('foto.html', home)
-header = re.search(r'  <header class="top">.*?</header>\n', home, re.S).group(0).replace('href="#top"', 'href="foto.html"')
+write('index.html', home)
+header = re.search(r'  <header class="top">.*?</header>\n', home, re.S).group(0).replace('href="#top"', 'href="index.html"')
 
 # ---------- paginile de categorie ----------
 for cat, (name, title, desc) in CATS.items():
@@ -68,19 +68,19 @@ for cat, (name, title, desc) in CATS.items():
         load = 'fetchpriority="high"' if i < 4 else ('' if i < 12 else 'loading="lazy"')
         tiles.append(f'''      <button type="button" class="tile" data-id="{p['id']}" style="--ar:{p['ratio']};background-color:{p['color']}"><img src="{img(p, 640)}" width="640" height="{round(640 / p['ratio'])}" alt="{esc(alt(p))}" {load} decoding="async"></button>''')
     data = {'@context': 'https://schema.org', '@graph': [
-        {'@type': ['CollectionPage', 'ImageGallery'], 'name': f'{title} by {NAME}', 'description': desc, 'url': f'{DOMAIN}/{cat}.html', 'inLanguage': 'en', 'author': {'@id': person['@id']},
+        {'@type': ['CollectionPage', 'ImageGallery'], 'name': f'{title} by {NAME}', 'description': desc, 'url': f'{DOMAIN}/{cat}', 'inLanguage': 'en', 'author': {'@id': person['@id']},
          'image': [{'@type': 'ImageObject', 'name': p['title'], 'caption': alt(p), 'contentUrl': f'{DOMAIN}/{img(p, 1600)}', 'creditText': NAME, 'creator': {'@type': 'Person', 'name': NAME}, 'copyrightNotice': f'© {NAME}'} for p in own]},
-        {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'Photography', 'item': DOMAIN + '/foto.html'}, {'@type': 'ListItem', 'position': 2, 'name': name}]}, person]}
+        {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'Photography', 'item': DOMAIN + '/'}, {'@type': 'ListItem', 'position': 2, 'name': name}]}, person]}
     head = header.replace(f'data-cat="{cat}"', f'data-cat="{cat}" class="is-on" aria-current="page"')
     # înapoi în galerie, chiar la categoria asta
-    back = f'<a class="back" href="foto.html#{cat}"><svg viewBox="0 0 32 16" aria-hidden="true"><path d="M31 8 H1 M8 1 L1 8 L8 15"/></svg>Back to gallery</a>'
+    back = f'<a class="back" href="index.html#{cat}"><svg viewBox="0 0 32 16" aria-hidden="true"><path d="M31 8 H1 M8 1 L1 8 L8 15"/></svg>Back to gallery</a>'
     write(f'{cat}.html', f'''<!doctype html>
 <!-- Generat de tools/build-seo.py: nu edita aici -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-{meta(f'{title} | {NAME}', desc, cat + '.html', cat)}  <meta name="theme-color" content="#f2ede2">
+{meta(f'{title} | {NAME}', desc, cat, cat)}  <meta name="theme-color" content="#f2ede2">
   <link rel="preload" href="assets/fonts/mona.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/foto.css">
   <script src="assets/js/photos.js" defer></script>
@@ -107,11 +107,11 @@ for cat, (name, title, desc) in CATS.items():
 
 # ---------- sitemap.xml + robots.txt ----------
 def entry(page, pics=()):
-    f = ROOT + (page or 'index.html')
+    f = ROOT + (page or 'index') + '.html'   # Cloudflare servește adresele fără .html
     day = datetime.date.fromtimestamp(os.path.getmtime(f)).isoformat()
     return f'  <url>\n    <loc>{DOMAIN}/{page}</loc>\n    <lastmod>{day}</lastmod>\n' + ''.join(f'    <image:image><image:loc>{DOMAIN}/{img(p, 1600)}</image:loc></image:image>\n' for p in pics) + '  </url>\n'
 write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
-      + entry('foto.html') + entry('index.html') + ''.join(entry(c + '.html', [p for p in photos if p['cat'] == c]) for c in CATS) + '</urlset>\n')
+      + entry('') + entry('work') + ''.join(entry(c, [p for p in photos if p['cat'] == c]) for c in CATS) + '</urlset>\n')
 write('robots.txt', '# Search engines are welcome. AI training crawlers are not.\n' + ''.join(f'User-agent: {b}\n' for b in AI) + 'Disallow: /\n\nUser-agent: *\nDisallow: /tools/\nDisallow: /assets/foto/\n\n' + f'Sitemap: {DOMAIN}/sitemap.xml\n')
 print(f'Gata: {len(photos)} poze, {len(CATS)} pagini de categorie, domeniu {DOMAIN}')
 if 'example.com' in DOMAIN: print('ATENȚIE: schimbă DOMAIN din tools/build-seo.py înainte de publicare.')

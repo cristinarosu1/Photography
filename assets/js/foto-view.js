@@ -1,5 +1,5 @@
 /* =========================================================
-   Full-screen photo view, shared by foto.html and the category pages
+   Full-screen photo view, shared by index.html and the category pages
    Left third = previous, right third = next, X in the top right corner
    View.open(list, index, onClose)
    ========================================================= */
