@@ -1,6 +1,6 @@
 {
   // Cloudflare Workers: site static, publicat din GitHub la fiecare push în main
-  "name": "photography",
+  "name": "cristina-rosu",
   "main": "cloudflare/worker.js",
   "compatibility_date": "2026-12-17",
   "observability": { "enabled": true },
