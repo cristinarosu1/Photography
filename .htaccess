@@ -3,7 +3,7 @@
 #  NU îl folosi peste un WordPress: blochează wp-admin și PHP.
 # =========================================================
 Options -Indexes
-DirectoryIndex index.html
+DirectoryIndex foto.html index.html
 AddDefaultCharset utf-8
 AddType image/webp .webp
 AddType font/woff2 .woff2

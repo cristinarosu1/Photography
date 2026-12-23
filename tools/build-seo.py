@@ -3,15 +3,15 @@
 Rulează din nou după ce schimbi domeniul sau assets/js/photos.js:  python3 tools/build-seo.py"""
 import datetime, html, json, os, re
 
-DOMAIN = 'https://www.example.com'   # <-- domeniul tău, cu https:// și fără / la final
+DOMAIN = 'https://photography.cristinarosu.com'   # fără / la final
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..') + os.sep
 INSTAGRAM = 'https://www.instagram.com/cristinarosu1/'
 NAME = 'Cristina Roșu'
 CATS = {
     'flora': ('Flora', 'Flower & Macro Photography', 'Magnolias, cherry blossom, poppies, forget-me-nots, mushrooms and moss, photographed up close in natural light.'),
+    'fauna': ('Fauna', 'Animal & Street Cat Photography', 'Street cats, swans, seagulls, bees and ladybugs, met along the way and never posed.'),
     'landscapes': ('Landscapes', 'Landscape & Nature Photography', 'Mountains, forests in fog, snow, the sea and the mud volcanoes of Buzău, from Romania to Scotland and Northern Ireland.'),
-    'animals': ('Animals', 'Animal & Street Cat Photography', 'Street cats, swans, seagulls, bees and ladybugs, met along the way and never posed.'),
     'places': ('Places', 'Travel & Architecture Photography', 'Paris at night, Bucharest rooftops, monasteries in fog, lighthouses and quiet doorways.'),
     'film': ('Film', 'Film Photography', 'Photographs shot on film: piers, forests, garden paths and the Romanian Athenaeum in Bucharest.'),
 }
@@ -72,6 +72,8 @@ for cat, (name, title, desc) in CATS.items():
          'image': [{'@type': 'ImageObject', 'name': p['title'], 'caption': alt(p), 'contentUrl': f'{DOMAIN}/{img(p, 1600)}', 'creditText': NAME, 'creator': {'@type': 'Person', 'name': NAME}, 'copyrightNotice': f'© {NAME}'} for p in own]},
         {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'Photography', 'item': DOMAIN + '/foto.html'}, {'@type': 'ListItem', 'position': 2, 'name': name}]}, person]}
     head = header.replace(f'data-cat="{cat}"', f'data-cat="{cat}" class="is-on" aria-current="page"')
+    # înapoi în galerie, chiar la categoria asta
+    back = f'<a class="back" href="foto.html#{cat}"><svg viewBox="0 0 32 16" aria-hidden="true"><path d="M31 8 H1 M8 1 L1 8 L8 15"/></svg>Back to gallery</a>'
     write(f'{cat}.html', f'''<!doctype html>
 <!-- Generat de tools/build-seo.py: nu edita aici -->
 <html lang="en">
@@ -90,12 +92,14 @@ for cat, (name, title, desc) in CATS.items():
 {head}
   <main class="cat">
     <div class="cat__head">
+      {back}
       <h1 class="cat__name">{name}</h1>
       <p class="cat__text">{esc(desc)}</p>
     </div>
     <div class="cat__grid">
 {chr(10).join(tiles)}
     </div>
+    {back}
   </main>
 </body>
 </html>
@@ -107,7 +111,7 @@ def entry(page, pics=()):
     day = datetime.date.fromtimestamp(os.path.getmtime(f)).isoformat()
     return f'  <url>\n    <loc>{DOMAIN}/{page}</loc>\n    <lastmod>{day}</lastmod>\n' + ''.join(f'    <image:image><image:loc>{DOMAIN}/{img(p, 1600)}</image:loc></image:image>\n' for p in pics) + '  </url>\n'
 write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
-      + entry('') + entry('foto.html') + ''.join(entry(c + '.html', [p for p in photos if p['cat'] == c]) for c in CATS) + '</urlset>\n')
+      + entry('foto.html') + entry('index.html') + ''.join(entry(c + '.html', [p for p in photos if p['cat'] == c]) for c in CATS) + '</urlset>\n')
 write('robots.txt', '# Search engines are welcome. AI training crawlers are not.\n' + ''.join(f'User-agent: {b}\n' for b in AI) + 'Disallow: /\n\nUser-agent: *\nDisallow: /tools/\nDisallow: /assets/foto/\n\n' + f'Sitemap: {DOMAIN}/sitemap.xml\n')
 print(f'Gata: {len(photos)} poze, {len(CATS)} pagini de categorie, domeniu {DOMAIN}')
 if 'example.com' in DOMAIN: print('ATENȚIE: schimbă DOMAIN din tools/build-seo.py înainte de publicare.')

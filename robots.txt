@@ -25,4 +25,4 @@ User-agent: *
 Disallow: /tools/
 Disallow: /assets/foto/
 
-Sitemap: https://www.example.com/sitemap.xml
+Sitemap: https://photography.cristinarosu.com/sitemap.xml

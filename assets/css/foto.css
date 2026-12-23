@@ -53,6 +53,11 @@ html:not(.pan) .panel img { width: auto; max-width: 100%; max-height: 70vh; marg
 .p-intro { display: grid; gap: 24px; }
 .p-intro h1 { font-size: clamp(52px, 16.4vw, 42vh); line-height: .82; font-weight: 700; letter-spacing: -.065em; margin-left: -.05em; padding-bottom: .16em; }
 .p-intro__lede { font-size: clamp(20px, 2vw, 32px); line-height: 1.2; letter-spacing: -.02em; max-width: 17em; text-wrap: balance; }
+/* punerea la punct: literele trec din neclar în clar; --blur vine din foto.js, după mouse */
+.focus span { display: inline-block; filter: blur(var(--blur, 0px)); transition: filter .35s ease-out; animation: focus .7s cubic-bezier(.2, .7, .2, 1) backwards; animation-delay: calc(var(--i) * 25ms); }
+.p-intro__lede.focus span { animation-delay: calc(var(--i) * 62ms); }
+@keyframes focus { from { opacity: 0; filter: blur(.22em); transform: scale(1.12); } 60% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .focus span { animation: none; transition: none; } }
 .big { max-width: 15em; font-size: clamp(26px, min(3vw, 5.4vh), 50px); line-height: 1.12; letter-spacing: -.035em; font-weight: 500; }
 .p-how > * + * { margin-top: 20px; }
 .p-gear dl div { display: grid; grid-template-columns: 7em 1fr; padding: 12px 0; border-top: 1px solid rgba(33, 30, 26, .2); }
@@ -68,8 +73,8 @@ html.pan .p-intro__img { height: 100%; }
 html.pan .p-intro__lede { align-self: end; }
 html.pan .p-intro h1 { grid-column: 1 / -1; }
 html.pan .p-me, html.pan .p-gear, html.pan .p-feel { display: flex; gap: 4vw; }
-html.pan .p-me img { width: auto; height: 82%; aspect-ratio: 3 / 2; }
-html.pan .p-me .txt { width: 400px; align-self: end; }
+html.pan .p-me img { width: auto; height: 100%; aspect-ratio: 3 / 2; }
+html.pan .p-me .txt { width: 400px; align-self: end; margin-bottom: -.4em; } /* ultimul rând stă pe linia de jos a pozelor */
 html.pan .p-how { display: grid; grid-template: auto auto auto minmax(0, 1fr) / 38vw auto; column-gap: 4vw; }
 html.pan .p-how > * { grid-column: 1; }
 html.pan .p-how .p-how__a { grid-area: 1 / 2 / 5 / 3; height: 100%; width: auto; aspect-ratio: 9 / 14; margin: 0; min-height: 0; }
@@ -79,6 +84,14 @@ html.pan .p-gear .txt { width: 400px; }
 
 html.pan .p-feel .txt { width: 560px; align-self: center; }
 html.pan .p-feel img { width: auto; height: 100%; aspect-ratio: 3 / 2.3; }
+
+/* săgeata spre galerie: apare doar pe ultimul panou */
+.board__next { display: none; }
+html.pan .board__next { display: grid; place-items: center; position: absolute; right: calc(var(--side) - 10px); bottom: 24px; width: 44px; height: 64px; opacity: 0; visibility: hidden; transition: opacity .5s, visibility .5s; }
+html.pan .board__next.is-on { opacity: 1; visibility: visible; }
+.board__next svg { width: 24px; height: 48px; fill: none; stroke: currentColor; stroke-width: 1.25; transition: transform .3s; }
+.board__next:hover svg { transform: translateY(5px); }
+@media (prefers-reduced-motion: reduce) { .board__next, .board__next svg { transition: none; } }
 
 /* ---------- Galeria ---------- */
 .gal__stage { position: sticky; top: 0; height: var(--vh); overflow: hidden; overflow: clip; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
@@ -96,6 +109,12 @@ html.pan .p-feel img { width: auto; height: 100%; aspect-ratio: 3 / 2.3; }
 /* ---------- Pagina unei categorii ---------- */
 .cat { padding: calc(var(--head) + 24px) var(--side) 80px; }
 .cat__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 24px; margin-bottom: 28px; }
+.back { display: inline-flex; align-items: center; gap: 10px; padding: 8px 0; font-weight: 600; }
+.back svg { width: 32px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; transition: transform .3s; }
+.back:hover svg { transform: translateX(-5px); }
+.cat__head .back { flex-basis: 100%; margin-bottom: 12px; }
+.cat__grid + .back { margin-top: 40px; }
+@media (prefers-reduced-motion: reduce) { .back svg { transition: none; } }
 .cat__name { margin: 0; font-size: clamp(52px, 11vw, 170px); line-height: 1; font-weight: 700; letter-spacing: -.06em; margin-left: -.04em; }
 .cat__text { flex-basis: 100%; max-width: 60ch; margin-top: 10px; }
 .lost { min-height: 100vh; display: grid; place-content: center; gap: 20px; padding: 24px; text-align: center; }
@@ -152,3 +171,4 @@ html.tabbing .view__side:focus-visible svg { display: block; }
   html.pan .p-how .p-how__a { grid-area: 4 / 1; width: 100%; height: auto; margin-top: 24px; align-self: start; }
   html.pan .p-how .p-how__b { grid-area: 4 / 2; width: 100%; height: auto; margin-top: 24px; align-self: start; }
 }
+@media (max-width: 350px) { .top { font-size: 12px; } .top__logo { font-size: 15px; } }

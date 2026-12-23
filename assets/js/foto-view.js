@@ -3,7 +3,7 @@
    Left third = previous, right third = next, X in the top right corner
    View.open(list, index, onClose)
    ========================================================= */
-window.CATS = { flora: 'Flora', landscapes: 'Landscapes', animals: 'Animals', places: 'Places', film: 'Film' };
+window.CATS = { flora: 'Flora', fauna: 'Fauna', landscapes: 'Landscapes', places: 'Places', film: 'Film' };
 window.photoFile = (ph, size) => `assets/photos/${size}/${ph.id}.webp`;
 window.photoAlt = (ph) => ph.alt || [ph.title, ph.place].filter(Boolean).join(', ');
 
