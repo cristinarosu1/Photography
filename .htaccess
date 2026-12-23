@@ -1,0 +1,87 @@
+# =========================================================
+#  Apache / LiteSpeed. Se pune în rădăcina domeniului.
+#  NU îl folosi peste un WordPress: blochează wp-admin și PHP.
+# =========================================================
+Options -Indexes
+DirectoryIndex index.html
+AddDefaultCharset utf-8
+AddType image/webp .webp
+AddType font/woff2 .woff2
+
+# Răspuns de un singur caracter pentru roboți
+ErrorDocument 403 "."
+ErrorDocument 410 "."
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# --- 1. Scanări de WordPress, PHP, panouri și fișiere secrete: 410, 1 octet ---
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteRule (^|/)\. - [G,L]
+RewriteRule (^|/)(wp-[a-z0-9_-]+|wordpress|xmlrpc|wlwmanifest|phpmyadmin|pma|myadmin|adminer|administrator|admin|cgi-bin|vendor|node_modules|joomla|drupal|magento|typo3|solr|actuator|phpinfo|phpunit|backup|backups|console|boaform|owa|autodiscover)(/|\.|$) - [G,L,NC]
+RewriteRule \.(php[0-9]?|phtml|phar|aspx?|jspx?|cgi|pl|env|ini|sql|bak|old|swp|log|ya?ml|sh|exe|dll|tar|t?gz|zip|rar|7z)(/|$) - [G,L,NC]
+RewriteCond %{QUERY_STRING} (union.+select|base64_decode|<script|%3Cscript|\.\./|\.\.%2F|etc/passwd|allow_url_include) [NC]
+RewriteRule ^ - [G,L]
+# fișiere de lucru, nu pentru public
+RewriteRule ^(README\.md|tools/|assets/foto/) - [G,L,NC]
+
+# --- 2. robots.txt poate fi citit de oricine ---
+RewriteRule ^robots\.txt$ - [L]
+
+# --- 3. Doar citire ---
+RewriteCond %{REQUEST_METHOD} !^(GET|HEAD|OPTIONS)$
+RewriteRule ^ - [F,L]
+
+# --- 4. Roboți AI, programe de copiat site-uri, cereri fără nume ---
+RewriteCond %{HTTP_USER_AGENT} ^-?$ [OR]
+RewriteCond %{HTTP_USER_AGENT} (GPTBot|ClaudeBot|anthropic-ai|CCBot|Bytespider|Amazonbot|Meta-ExternalAgent|FacebookBot|cohere-|Diffbot|ImagesiftBot|img2dataset|omgili|Timpibot|AI2Bot|PanguBot) [NC,OR]
+RewriteCond %{HTTP_USER_AGENT} (curl/|wget|python|aiohttp|httpx|scrapy|httrack|webcopier|webzip|teleport|sitesucker|offline\ explorer|webripper|go-http-client|okhttp|libwww|java/|node-fetch|axios|undici|headlesschrome|phantomjs|gallery-dl|imgdownloader) [NC,OR]
+RewriteCond %{HTTP_USER_AGENT} (nikto|sqlmap|nmap|masscan|zgrab|nuclei|wpscan|dirbuster|gobuster|acunetix|MJ12bot|DotBot|BLEXBot|PetalBot|DataForSeoBot) [NC]
+RewriteRule ^ - [F,L]
+
+# --- 5. Pozele se văd doar în paginile site-ului (și în căutări) ---
+# motoarele de căutare
+RewriteCond %{HTTP_USER_AGENT} !(Googlebot|Google-InspectionTool|bingbot|DuckDuckBot|YandexImages|YandexBot|Applebot/) [NC]
+# vizitatori veniți din Google Images și similare
+RewriteCond %{HTTP_REFERER} !^https?://([a-z0-9-]+\.)*(google\.(com|[a-z][a-z]|com?\.[a-z][a-z])|bing\.com|duckduckgo\.com)(/|$) [NC]
+# browsere noi: poza e cerută de o pagină a site-ului
+RewriteCond %{HTTP:Sec-Fetch-Site}|%{HTTP:Sec-Fetch-Dest} !^same-origin\|(image|empty)$
+# browsere vechi, fără antetele de mai sus: se verifică pagina de unde vine cererea
+RewriteCond %{HTTP:Sec-Fetch-Site}#%{HTTP_HOST}#%{HTTP_REFERER} !^#([^#]+)#https?://\1(/|$) [NC]
+RewriteRule ^assets/photos/ - [F,L]
+
+# --- 6. HTTPS: scoate # din cele 3 linii după ce certificatul SSL e activ ---
+#RewriteCond %{HTTPS} !=on
+#RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+#RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+</IfModule>
+
+# --- Viteză ---
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css text/plain application/javascript text/javascript application/xml text/xml image/svg+xml
+</IfModule>
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType text/html "access plus 0 seconds"
+ExpiresByType text/css "access plus 1 day"
+ExpiresByType application/javascript "access plus 1 day"
+ExpiresByType text/javascript "access plus 1 day"
+ExpiresByType image/webp "access plus 1 month"
+ExpiresByType image/jpeg "access plus 1 month"
+ExpiresByType image/png "access plus 1 month"
+ExpiresByType font/woff2 "access plus 1 year"
+</IfModule>
+
+# --- Securitate ---
+<IfModule mod_headers.c>
+Header always set X-Content-Type-Options "nosniff"
+Header always set X-Frame-Options "SAMEORIGIN"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+# un cache intermediar nu are voie să dea poza oricui
+<FilesMatch "\.webp$">
+Header merge Vary "Referer, Sec-Fetch-Site, Sec-Fetch-Dest"
+Header set X-Robots-Tag "noai, noimageai"
+</FilesMatch>
+</IfModule>
