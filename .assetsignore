@@ -1,0 +1,12 @@
+# nu se publică pe site
+.assetsignore
+.git
+.gitignore
+.htaccess
+.DS_Store
+.wrangler
+node_modules
+README.md
+wrangler.jsonc
+tools
+assets/foto

@@ -30,7 +30,7 @@ apoi intră pe http://localhost:8000 (merge și cu dublu-click pe `index.html`, 
 Pe mobil și când sistemul cere „mișcare redusă”, drumul orizontal devine vertical și animațiile de scroll se opresc.
 
 ## Publicare
-- **Cloudflare Pages** (din GitHub): framework „None”, fără build command, output directory `/`. Regulile sunt în `_redirects` și `_headers`; `.htaccess` nu are efect aici. Punctele de mai jos sunt pentru Apache.
+- **Cloudflare Workers** publică singur site-ul la fiecare push în `main`. Setările sunt în `wrangler.jsonc`, `_redirects` și `_headers`, iar ce nu se publică e în `.assetsignore`; `.htaccess` nu are efect aici. Punctele de mai jos sunt pentru Apache.
 - Urcă tot folderul în rădăcina domeniului, inclusiv fișierul ascuns `.htaccess` (merge pe Apache și LiteSpeed; pe Nginx, Netlify sau Vercel nu are efect).
 - **Nu îl pune peste un WordPress instalat pe același domeniu**: `.htaccess` blochează `wp-admin`, `wp-login.php` și orice fișier PHP.
 - Nu e nevoie să urci `assets/foto/`, `tools/` și `README.md`.

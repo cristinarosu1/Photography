@@ -1,9 +1,3 @@
-# Cloudflare Pages
 # adresa veche a site-ului foto
 /foto.html / 301
 /foto / 301
-# fișiere de lucru, nu pentru public
-/tools/* / 302
-/assets/foto/* / 302
-/README.md / 302
-/.htaccess / 302
